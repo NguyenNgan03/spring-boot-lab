@@ -2,6 +2,7 @@ package com.nguyenngan.identity_service.Controller;
 
 import com.nguyenngan.identity_service.dto.request.UserCreationRequest;
 import com.nguyenngan.identity_service.dto.request.UserUpdateRequest;
+import com.nguyenngan.identity_service.dto.response.ApiResponse;
 import com.nguyenngan.identity_service.entity.User;
 import com.nguyenngan.identity_service.service.UserService;
 import jakarta.validation.Valid;
@@ -17,8 +18,10 @@ public class UserController {
     private UserService userService;
 
     @PostMapping
-    User createUser(@RequestBody @Valid UserCreationRequest request){
-        return userService.createRequest(request);
+    ApiResponse<User> createUser(@RequestBody @Valid UserCreationRequest request){
+        ApiResponse apiResponse = new ApiResponse();
+        apiResponse.setResult(userService.createRequest(request));
+        return apiResponse;
     }
 
     @GetMapping
